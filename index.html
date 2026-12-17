@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agents — one instruction file for Codex and Claude Code</title>
+  <meta name="description" content="A reusable, public-safe AGENTS.md. Choose Codex, Claude Code or both, get accurate setup steps and a copyable agent prompt, and download the file.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='4' y='4' width='20' height='20' rx='4' fill='none' stroke='%231f5f4a' stroke-width='2.5'/%3E%3Cpath d='M9 11h10M9 15h10M9 19h6' stroke='%2317191e' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#builder">Skip to the setup builder</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="agents home">
+      <span class="brand-mark" aria-hidden="true"></span>agents
+    </a>
+    <nav aria-label="Project links">
+      <a href="AGENTS.md">Raw AGENTS.md</a>
+      <a href="https://github.com/Kazybekkh/agents">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Reusable agent onboarding</p>
+      <h1 id="hero-title">One instruction file your agents <em>already follow.</em></h1>
+      <p class="lede">
+        A plain-Markdown <code>AGENTS.md</code> with defaults for communication, secrets, Git and
+        irreversible actions. Choose your agent below to get setup steps, a prompt your agent can run,
+        and the file itself.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="AGENTS.md" download="AGENTS.md">Download AGENTS.md</a>
+        <a class="btn" href="#builder">Set it up</a>
+      </div>
+      <ul class="facts" aria-label="About the file">
+        <li>Plain text, no keys</li>
+        <li>Project instructions override it</li>
+        <li>Conditional sections only apply where a project uses them</li>
+      </ul>
+    </section>
+
+    <section id="builder" class="builder" aria-labelledby="builder-title" tabindex="-1">
+      <h2 id="builder-title" class="visually-hidden">Setup builder</h2>
+
+      <form class="options" id="options" aria-describedby="options-note">
+        <p id="options-note" class="options-note">Your choices update the preview on the right. Nothing leaves this page: every command runs on your own machine.</p>
+
+        <fieldset class="card">
+          <legend><span class="num" aria-hidden="true">01</span> Which agent?</legend>
+          <p class="hint">Sets which files the steps touch and which prompt you get.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="agent" value="codex" checked><span><strong>Codex</strong><small>Global file in <code>~/.codex/</code></small></span></label>
+            <label class="choice"><input type="radio" name="agent" value="claude"><span><strong>Claude Code</strong><small>Imported from <code>CLAUDE.md</code></small></span></label>
+            <label class="choice"><input type="radio" name="agent" value="both"><span><strong>Both</strong><small>Same file for each</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><span class="num" aria-hidden="true">02</span> Where should it apply?</legend>
+          <p class="hint">Project-level instruction files take precedence over global ones.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="scope" value="global" checked><span><strong>Every project</strong><small>User-level, on this machine</small></span></label>
+            <label class="choice"><input type="radio" name="scope" value="project"><span><strong>One project</strong><small>A copy committed to the repo</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><span class="num" aria-hidden="true">03</span> How do you want the file?</legend>
+          <p class="hint" id="method-hint">A clone stays current with <code>git pull</code>. A download is a fixed copy.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="method" value="link" checked><span><strong id="method-link-label">Clone and link</strong><small id="method-link-sub">Updates with git pull</small></span></label>
+            <label class="choice"><input type="radio" name="method" value="download"><span><strong>Download a copy</strong><small>From the buttons on this page</small></span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="preview">
+        <div class="preview-head">
+          <div role="tablist" aria-label="Preview" class="tabs" id="tabs">
+            <button role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true">Setup</button>
+            <button role="tab" id="tab-prompt" aria-controls="panel-prompt" aria-selected="false" tabindex="-1">Agent prompt</button>
+            <button role="tab" id="tab-agents" aria-controls="panel-agents" aria-selected="false" tabindex="-1">AGENTS.md</button>
+            <button role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" tabindex="-1" hidden>CLAUDE.md</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel" tabindex="0">
+          <p class="panel-label">Result</p>
+          <ul class="tree" id="tree"></ul>
+          <p class="panel-label">Commands <span class="muted">— run in a terminal, top to bottom</span></p>
+          <pre class="code" id="setup-code"></pre>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" data-copy="setup-code">Copy commands</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-prompt" aria-labelledby="tab-prompt" class="panel" tabindex="0" hidden>
+          <p class="panel-note">Paste this into a new session. It asks the agent to show you what exists and what it will run before it changes anything.</p>
+          <pre class="code prose" id="prompt-code"></pre>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" data-copy="prompt-code">Copy prompt</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" class="panel" tabindex="0" hidden>
+          <p class="panel-note">The single source of truth. The download is this site's file, byte for byte.</p>
+          <pre class="code file" id="agents-code">Loading AGENTS.md…</pre>
+          <div class="actions">
+            <button type="button" class="btn" data-copy="agents-code" data-needs-file>Copy</button>
+            <a class="btn btn-primary" href="AGENTS.md" download="AGENTS.md">Download AGENTS.md</a>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" class="panel" tabindex="0" hidden>
+          <div class="panel-note">
+            <p><strong>Prefer the import.</strong> Add the line <code>@~/agents/AGENTS.md</code> to <code>~/.claude/CLAUDE.md</code>, as the Setup tab shows. Claude Code then loads the same file at the start of every session, and it stays current.</p>
+            <p>Use this download only where an import doesn't fit. Your browser builds it from <code>AGENTS.md</code>, so the bytes are identical. Put it at <code>~/.claude/CLAUDE.md</code> for every project, or at <code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code> for one project. It's a copy, so it won't update when <code>AGENTS.md</code> changes.</p>
+            <p>Downloading this file doesn't change your Claude Code setup. Claude Code uses it only after you put it in one of those places.</p>
+          </div>
+          <pre class="code file" id="claude-code">Loading AGENTS.md…</pre>
+          <div class="actions">
+            <button type="button" class="btn" data-copy="claude-code" data-needs-file>Copy</button>
+            <button type="button" class="btn btn-primary" id="download-claude" data-needs-file>Download CLAUDE.md</button>
+          </div>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">How each agent finds the file</h2>
+      <div class="notes-grid">
+        <article class="note">
+          <h3>Codex</h3>
+          <ul>
+            <li>Reads <code>~/.codex/AGENTS.override.md</code> if it exists, otherwise <code>~/.codex/AGENTS.md</code>. Empty files are skipped.</li>
+            <li>Then reads <code>AGENTS.md</code> files from the project root down to the working directory. Closer files win.</li>
+            <li>Builds this list once per session. Start a new session after a change.</li>
+          </ul>
+          <p class="source"><a href="https://developers.openai.com/codex/guides/agents-md">Codex docs: AGENTS.md</a></p>
+        </article>
+        <article class="note">
+          <h3>Claude Code</h3>
+          <ul>
+            <li>User-level instructions live in <code>~/.claude/CLAUDE.md</code>. Imports there, like <code>@~/agents/AGENTS.md</code>, load without an approval prompt.</li>
+            <li>Reads a project's <code>AGENTS.md</code> only when that project has no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> (v2.1.277 or later). Otherwise import it from the first of those files with <code>@AGENTS.md</code>, or <code>@../AGENTS.md</code> from inside <code>.claude/</code>. Import paths are relative to the file that contains them.</li>
+            <li>Does not read a global <code>AGENTS.md</code> on its own.</li>
+          </ul>
+          <p class="source"><a href="https://code.claude.com/docs/en/memory">Claude Code docs: memory</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Source: <a href="https://github.com/Kazybekkh/agents">github.com/Kazybekkh/agents</a>. This page loads nothing from other sites.</p>
+    <p>Layout inspired by Wiktor Wiejak’s <a href="https://github.com/Teemplate/wiktors-project-template">project template</a> (MIT).</p>
+  </footer>
+
+  <noscript><p class="noscript">The builder needs JavaScript. You can still <a href="AGENTS.md" download="AGENTS.md">download AGENTS.md</a> directly.</p></noscript>
+  <script src="assets/site.js"></script>
+</body>
+</html>
