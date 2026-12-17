@@ -18,6 +18,7 @@ belong in this file. If a local, unpublished overlay exists, read it there.
   credible sources. Say plainly when something is unverified.
 - Report outcomes faithfully. If tests fail, show the output. If a step was skipped,
   say so.
+- Use the `i-have-adhd` skill for communication when available (`/i-have-adhd` where supported). If unavailable, follow this section.
 
 ## Before writing code
 
